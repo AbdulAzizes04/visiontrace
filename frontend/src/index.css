@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-canvas: #09090b;
+    --bg-shell: #0e0e11;
+    --bg-card: #131317;
+    --bg-elevated: #18181d;
+    --border-subtle: #232329;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --text-primary: #f4f4f5;
+    --text-secondary: #a1a1aa;
+  }
+
+  * {
+    border-color: var(--border-subtle);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* Reusable subtle surface & button helpers */
+.vt-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.875rem;
+}
+
+.vt-input {
+  background-color: var(--bg-elevated);
+  border: 1px solid #27272f;
+  border-radius: 0.5rem;
+  color: #f4f4f5;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.vt-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+}
+
+/* Clean minimal scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272f;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #3f3f4a;
+}

@@ -1,0 +1,13 @@
+{
+  "case_id": "case_clay_bank_lobby",
+  "case_title": "Soft-Clay Bank Lobby Walkthrough (5 Characters)",
+  "incident_type": "Bank Incident",
+  "incident_location": "Miniature Clay Bank — Main Lobby",
+  "incident_date": "2026-12-21",
+  "incident_summary": "Soft-clay articulated 5-character walkthrough: Suspect (red hoodie + backpack) enters glass doors, inspects ATMs, walks along teller counter, crosses center lobby, pauses near waiting bench & visitor, then walks around bench to EXIT.",
+  "video_path": "sample_inputs/videos/clay_bank_suspect_walk.mp4",
+  "suspect_photo": "sample_inputs/suspects/clay_bank_suspect_probe.jpg",
+  "dpdp_consent_recorded": true,
+  "retention_days": 90,
+  "synthetic_data": true
+}

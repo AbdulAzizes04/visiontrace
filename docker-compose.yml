@@ -1,0 +1,33 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: visiontrace-backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./storage:/app/storage
+      - ./backend:/app/backend
+    environment:
+      - DATABASE_URL=sqlite:////app/visiontrace.db
+      - DEVICE=cpu
+      - FRAME_SAMPLE_RATE=5
+      - DETECTION_CONF_THRESHOLD=0.35
+      - LLM_PROVIDER=fallback
+    restart: unless-stopped
+
+  frontend:
+    image: node:20-alpine
+    container_name: visiontrace-frontend
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    ports:
+      - "5173:5173"
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"
+    depends_on:
+      - backend
+    restart: unless-stopped
